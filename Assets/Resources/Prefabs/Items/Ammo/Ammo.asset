@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d959f1c5779bd9c4b984ce5c1cb52e5f, type: 3}
+  m_Name: Ammo
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemType: 0
+  itemName: Ammo
+  icon: {fileID: 21300000, guid: 845ad875ec6d67841bbc402be43ac82a, type: 3}
+  maxStackSize: 12
+  ItemPrefab: {fileID: 8518512552391155216, guid: 4888054c053840045b85e1877a571234, type: 3}
+  handItemPrefab: {fileID: 9042639202261413464, guid: d3c7f24a450aa774c937c55406c5246b, type: 3}

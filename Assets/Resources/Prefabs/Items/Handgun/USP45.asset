@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d959f1c5779bd9c4b984ce5c1cb52e5f, type: 3}
+  m_Name: USP45
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemType: 1
+  itemName: USP45
+  icon: {fileID: 21300000, guid: 150f7025b17c0b34686d8d3b497688f8, type: 3}
+  maxStackSize: 1
+  ItemPrefab: {fileID: 539333480119803319, guid: a3fdeefd5d106b44b97054e7ce2b6b99, type: 3}
+  handItemPrefab: {fileID: 539333480119803319, guid: a3fdeefd5d106b44b97054e7ce2b6b99, type: 3}

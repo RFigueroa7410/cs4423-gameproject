@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d959f1c5779bd9c4b984ce5c1cb52e5f, type: 3}
+  m_Name: nade
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemType: 3
+  itemName: Nade
+  icon: {fileID: 21300000, guid: 1388b8c3f1a0b9f4c96e9d1c21445313, type: 3}
+  maxStackSize: 4
+  ItemPrefab: {fileID: 7993499618687353146, guid: a506f2ac5a386d943aaf91525b015073, type: 3}
+  handItemPrefab: {fileID: 244925386760198274, guid: fcbcbff6a38db884899209d34e413f34, type: 3}
