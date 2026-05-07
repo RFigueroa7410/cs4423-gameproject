@@ -1,47 +1,53 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
 
 public class Shoot : MonoBehaviour
 {
-    public GameManager gameManager;
     public float forceMagnitude;
 
-    [SerializeField]
-    private float _maximumForceTime;
-
-    public Camera _camera;
-
-    void Awake()
-    {
-        
-    }
+    public Transform shootOrigin;
 
     // Update is called once per frame
-    void Update()
-    {   
+    void FixedUpdate()
+    {
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Ray ray = new(shootOrigin.position, shootOrigin.forward);
 
             if (Physics.Raycast(ray, out RaycastHit hitInfo))
             {
-                Zombie zombie = hitInfo.collider.GetComponentInParent<Zombie>();
+                ActiveRagdollMuscle bodyPart = hitInfo.collider.GetComponentInParent<ActiveRagdollMuscle>();
 
-                if (zombie != null)
+                if (bodyPart != null)
                 {
-                    gameManager.updateKillCnt();
-                    Vector3 forceDirection = zombie.transform.position - _camera.transform.position;
-                    forceDirection.y = 0.4f;
-
-                    forceDirection.Normalize();
-                    forceDirection = Quaternion.Euler(0, -90, 0) * forceDirection;
-                    Vector3 force = forceMagnitude * forceDirection;
-
-                    zombie.TriggerRagdoll(force, hitInfo.point);
+                    Vector3 forceDirection = bodyPart.transform.position - shootOrigin.position;
+                    RagdollController body = bodyPart.GetComponentInParent<RagdollController>();
+                    body.Hit(bodyPart, forceDirection, forceMagnitude);
                 }
             }
+        }
+    }
+    void OnDrawGizmos()
+    {
+        if (shootOrigin == null) return;
+
+        Ray ray = new Ray(shootOrigin.position, shootOrigin.forward);
+
+        if (Physics.Raycast(ray, out RaycastHit hitInfo))
+        {
+            // Green line to the hit point
+            Gizmos.color = Color.green;
+            Gizmos.DrawRay(shootOrigin.position, shootOrigin.forward * hitInfo.distance);
+
+            // Yellow sphere at the hit point
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawSphere(hitInfo.point, 0.1f);
+        }
+        else
+        {
+            // Red line if nothing is hit
+            Gizmos.color = Color.red;
+            Gizmos.DrawRay(shootOrigin.position, shootOrigin.forward * 10f);
         }
     }
 }
